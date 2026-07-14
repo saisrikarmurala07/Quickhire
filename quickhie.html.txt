@@ -1,0 +1,513 @@
+import React, { useState } from "react";
+import {
+  Menu,
+  X,
+  ArrowRight,
+  ShieldCheck,
+  Cpu,
+  LineChart,
+  Layers,
+  Users,
+  Globe2,
+  Quote,
+  Star,
+  CheckCircle2,
+  TrendingUp,
+  Building2,
+  Mail,
+  Phone,
+  MapPin,
+  Linkedin,
+  Twitter,
+  Instagram,
+  PlayCircle,
+} from "lucide-react";
+
+// ---------------- Data ----------------
+const NAV = ["Home", "About", "Services", "Portfolio", "Testimonials", "Contact"];
+
+const STATS = [
+  { value: "180+", label: "Projects Delivered" },
+  { value: "12", label: "Years in Business" },
+  { value: "98%", label: "Client Retention" },
+  { value: "40+", label: "Industry Experts" },
+];
+
+const SERVICES = [
+  {
+    icon: Cpu,
+    title: "Digital Engineering",
+    desc: "Custom web, mobile, and cloud platforms engineered for scale and reliability.",
+  },
+  {
+    icon: LineChart,
+    title: "Growth & Performance Marketing",
+    desc: "Data-driven campaigns across SEO, paid media, and analytics to drive measurable ROI.",
+  },
+  {
+    icon: Layers,
+    title: "Brand & UX Design",
+    desc: "Research-led design systems that turn complex products into intuitive experiences.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "IT Consulting & Security",
+    desc: "Architecture audits, cloud migration, and compliance-first security frameworks.",
+  },
+];
+
+const PORTFOLIO = [
+  {
+    client: "FinEdge Capital",
+    industry: "FinTech",
+    kpi: "+64% lead conversion",
+    color: "from-blue-600 to-cyan-500",
+  },
+  {
+    client: "MedCore Health",
+    industry: "Healthcare",
+    kpi: "2.1s avg load time",
+    color: "from-emerald-600 to-teal-500",
+  },
+  {
+    client: "Veloz Logistics",
+    industry: "Supply Chain",
+    kpi: "+38% operational efficiency",
+    color: "from-orange-500 to-amber-500",
+  },
+];
+
+const TESTIMONIALS = [
+  {
+    name: "Anjali Mehra",
+    role: "CMO, FinEdge Capital",
+    quote:
+      "Outpro rebuilt our entire digital presence and the results showed up in our pipeline within weeks.",
+  },
+  {
+    name: "Rohan Kapoor",
+    role: "CEO, Veloz Logistics",
+    quote:
+      "Professional, fast, and genuinely invested in our growth. The new platform paid for itself in a quarter.",
+  },
+  {
+    name: "Sarah Liu",
+    role: "Head of Product, MedCore Health",
+    quote:
+      "Their design and engineering teams work in lockstep — no handoff friction, just clean execution.",
+  },
+];
+
+const LEADERSHIP = [
+  { name: "Vikram Rao", role: "Founder & CEO" },
+  { name: "Priya Nair", role: "Chief Design Officer" },
+  { name: "Daniel Osei", role: "VP Engineering" },
+];
+
+// ---------------- UI bits ----------------
+function SectionLabel({ children }) {
+  return (
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan-50 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-cyan-700 ring-1 ring-cyan-200">
+      <Star size={12} className="fill-cyan-600 text-cyan-600" />
+      {children}
+    </span>
+  );
+}
+
+function CTAButton({ children, variant = "primary", ...props }) {
+  const base =
+    "inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold transition active:scale-[0.98]";
+  const styles =
+    variant === "primary"
+      ? "bg-cyan-500 text-slate-900 hover:bg-cyan-400 shadow-lg shadow-cyan-500/20"
+      : "bg-white/10 text-white ring-1 ring-white/30 hover:bg-white/20";
+  return (
+    <button className={`${base} ${styles}`} {...props}>
+      {children}
+    </button>
+  );
+}
+
+// ---------------- Sections ----------------
+function Navbar() {
+  const [open, setOpen] = useState(false);
+  return (
+    <header className="sticky top-0 z-50 border-b border-slate-800 bg-slate-950/90 backdrop-blur">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+        <div className="flex items-center gap-2 text-lg font-extrabold text-white">
+          <span className="grid h-9 w-9 place-items-center rounded-lg bg-cyan-500 text-slate-900">
+            <Building2 size={18} strokeWidth={2.5} />
+          </span>
+          Outpro<span className="text-cyan-400">.India</span>
+        </div>
+
+        <nav className="hidden items-center gap-8 md:flex">
+          {NAV.map((item) => (
+            
+              key={item}
+              href={`#${item.toLowerCase()}`}
+              className="text-sm font-medium text-slate-300 transition hover:text-cyan-400"
+            >
+              {item}
+            </a>
+          ))}
+        </nav>
+
+        <div className="hidden md:block">
+          <CTAButton>
+            Get a Proposal <ArrowRight size={15} />
+          </CTAButton>
+        </div>
+
+        <button
+          className="text-white md:hidden"
+          onClick={() => setOpen(!open)}
+        >
+          {open ? <X size={24} /> : <Menu size={24} />}
+        </button>
+      </div>
+
+      {open && (
+        <div className="border-t border-slate-800 bg-slate-950 px-6 py-4 md:hidden">
+          <nav className="flex flex-col gap-3">
+            {NAV.map((item) => (
+              
+                key={item}
+                href={`#${item.toLowerCase()}`}
+                onClick={() => setOpen(false)}
+                className="text-sm font-medium text-slate-300 hover:text-cyan-400"
+              >
+                {item}
+              </a>
+            ))}
+          </nav>
+        </div>
+      )}
+    </header>
+  );
+}
+
+function Hero() {
+  return (
+    <section
+      id="home"
+      className="relative overflow-hidden bg-slate-950 pb-20 pt-20"
+    >
+      <div className="pointer-events-none absolute -top-40 right-0 h-96 w-96 rounded-full bg-cyan-500/20 blur-3xl" />
+      <div className="pointer-events-none absolute top-60 -left-32 h-80 w-80 rounded-full bg-blue-600/20 blur-3xl" />
+
+      <div className="relative mx-auto max-w-6xl px-6 text-center">
+        <SectionLabel>Trusted by 180+ businesses</SectionLabel>
+        <h1 className="mx-auto mt-6 max-w-3xl text-4xl font-extrabold leading-tight text-white sm:text-5xl">
+          Engineering Digital Growth for{" "}
+          <span className="text-cyan-400">Ambitious Brands</span>
+        </h1>
+        <p className="mx-auto mt-5 max-w-xl text-slate-400">
+          Outpro.India partners with businesses to design, build, and scale
+          high-performing digital platforms — from brand strategy to
+          full-stack engineering.
+        </p>
+
+        <div className="mt-8 flex flex-wrap justify-center gap-4">
+          <CTAButton>
+            Start a Project <ArrowRight size={16} />
+          </CTAButton>
+          <CTAButton variant="secondary">
+            <PlayCircle size={16} /> Watch Showreel
+          </CTAButton>
+        </div>
+
+        <div className="mx-auto mt-16 grid max-w-3xl grid-cols-2 gap-6 sm:grid-cols-4">
+          {STATS.map((s) => (
+            <div key={s.label}>
+              <p className="text-2xl font-extrabold text-cyan-400">
+                {s.value}
+              </p>
+              <p className="mt-1 text-xs text-slate-400">{s.label}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function About() {
+  return (
+    <section id="about" className="bg-white py-20">
+      <div className="mx-auto max-w-6xl px-6">
+        <div className="grid items-center gap-12 md:grid-cols-2">
+          <div>
+            <SectionLabel>About Outpro.India</SectionLabel>
+            <h2 className="mt-4 text-3xl font-extrabold text-slate-900">
+              Built on craft. Driven by outcomes.
+            </h2>
+            <p className="mt-4 leading-relaxed text-slate-500">
+              Founded in 2014, Outpro.India has grown from a three-person
+              design studio into a full-service digital partner for
+              fast-growing companies across finance, healthcare, and
+              logistics. We combine strategic thinking with rigorous
+              engineering to ship work that performs, not just looks good.
+            </p>
+
+            <div className="mt-6 grid gap-3 sm:grid-cols-3">
+              {[
+                ["Mission", "Make great digital experiences accessible to every ambitious business."],
+                ["Vision", "Become India's most trusted full-stack digital partner."],
+                ["Values", "Craft, transparency, and measurable impact."],
+              ].map(([title, text]) => (
+                <div
+                  key={title}
+                  className="rounded-xl bg-slate-50 p-4 ring-1 ring-slate-100"
+                >
+                  <p className="flex items-center gap-1.5 text-sm font-semibold text-slate-800">
+                    <CheckCircle2 size={15} className="text-cyan-500" />
+                    {title}
+                  </p>
+                  <p className="mt-1 text-xs text-slate-500">{text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-3xl bg-slate-950 p-8">
+            <p className="flex items-center gap-2 text-sm font-semibold text-cyan-400">
+              <Users size={16} /> Leadership Team
+            </p>
+            <div className="mt-5 flex flex-col gap-4">
+              {LEADERSHIP.map((p) => (
+                <div
+                  key={p.name}
+                  className="flex items-center gap-3 rounded-xl bg-white/5 p-3 ring-1 ring-white/10"
+                >
+                  <span className="grid h-11 w-11 place-items-center rounded-full bg-gradient-to-br from-cyan-400 to-blue-600 font-bold text-slate-900">
+                    {p.name.split(" ").map((n) => n[0]).join("")}
+                  </span>
+                  <div>
+                    <p className="text-sm font-semibold text-white">
+                      {p.name}
+                    </p>
+                    <p className="text-xs text-slate-400">{p.role}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Services() {
+  return (
+    <section id="services" className="bg-slate-50 py-20">
+      <div className="mx-auto max-w-6xl px-6">
+        <div className="text-center">
+          <SectionLabel>What We Do</SectionLabel>
+          <h2 className="mt-4 text-3xl font-extrabold text-slate-900">
+            Services built for measurable growth
+          </h2>
+        </div>
+
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {SERVICES.map(({ icon: Icon, title, desc }) => (
+            <div
+              key={title}
+              className="group rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-100 transition hover:-translate-y-1 hover:shadow-lg hover:shadow-cyan-100 hover:ring-cyan-200"
+            >
+              <span className="grid h-12 w-12 place-items-center rounded-xl bg-cyan-50 text-cyan-600 transition group-hover:bg-cyan-500 group-hover:text-white">
+                <Icon size={22} />
+              </span>
+              <h3 className="mt-4 font-semibold text-slate-900">{title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-500">
+                {desc}
+              </p>
+              
+                href="#contact"
+                className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-cyan-600 group-hover:gap-2"
+              >
+                Learn more <ArrowRight size={14} />
+              </a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Portfolio() {
+  return (
+    <section id="portfolio" className="bg-white py-20">
+      <div className="mx-auto max-w-6xl px-6">
+        <div className="text-center">
+          <SectionLabel>Case Studies</SectionLabel>
+          <h2 className="mt-4 text-3xl font-extrabold text-slate-900">
+            Real results for real businesses
+          </h2>
+        </div>
+
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {PORTFOLIO.map((p) => (
+            <div
+              key={p.client}
+              className="overflow-hidden rounded-2xl ring-1 ring-slate-100 shadow-sm transition hover:shadow-lg"
+            >
+              <div
+                className={`flex h-40 items-center justify-center bg-gradient-to-br ${p.color}`}
+              >
+                <Globe2 className="text-white/90" size={40} />
+              </div>
+              <div className="p-5">
+                <p className="text-xs font-semibold uppercase tracking-wide text-cyan-600">
+                  {p.industry}
+                </p>
+                <h3 className="mt-1 font-semibold text-slate-900">
+                  {p.client}
+                </h3>
+                <p className="mt-3 flex items-center gap-1.5 text-sm font-semibold text-emerald-600">
+                  <TrendingUp size={15} /> {p.kpi}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Testimonials() {
+  return (
+    <section id="testimonials" className="bg-slate-950 py-20">
+      <div className="mx-auto max-w-6xl px-6">
+        <div className="text-center">
+          <SectionLabel>Client Voices</SectionLabel>
+          <h2 className="mt-4 text-3xl font-extrabold text-white">
+            Trusted by teams who demand results
+          </h2>
+        </div>
+
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {TESTIMONIALS.map((t) => (
+            <div
+              key={t.name}
+              className="rounded-2xl bg-white/5 p-6 ring-1 ring-white/10"
+            >
+              <Quote className="text-cyan-400" size={22} />
+              <p className="mt-4 text-sm leading-relaxed text-slate-300">
+                {t.quote}
+              </p>
+              <p className="mt-5 text-sm font-semibold text-white">
+                {t.name}
+              </p>
+              <p className="text-xs text-slate-400">{t.role}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ContactCTA() {
+  return (
+    <section id="contact" className="bg-cyan-500 py-16">
+      <div className="mx-auto flex max-w-4xl flex-col items-center gap-6 px-6 text-center">
+        <h2 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">
+          Ready to build something that performs?
+        </h2>
+        <p className="max-w-md text-sm text-slate-800">
+          Tell us about your project and we'll get back within one business
+          day with a proposal.
+        </p>
+        <button className="inline-flex items-center gap-2 rounded-xl bg-slate-950 px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-slate-800 active:scale-[0.98]">
+          Talk to Our Team <ArrowRight size={16} />
+        </button>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="bg-slate-950 pt-14 pb-6 text-slate-400">
+      <div className="mx-auto max-w-6xl px-6">
+        <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-4">
+          <div>
+            <div className="flex items-center gap-2 text-lg font-extrabold text-white">
+              <span className="grid h-8 w-8 place-items-center rounded-lg bg-cyan-500 text-slate-900">
+                <Building2 size={16} />
+              </span>
+              Outpro<span className="text-cyan-400">.India</span>
+            </div>
+            <p className="mt-3 text-sm">
+              Digital engineering & growth partner for ambitious brands.
+            </p>
+            <div className="mt-4 flex gap-3">
+              <Linkedin size={18} className="hover:text-cyan-400" />
+              <Twitter size={18} className="hover:text-cyan-400" />
+              <Instagram size={18} className="hover:text-cyan-400" />
+            </div>
+          </div>
+
+          <div>
+            <p className="text-sm font-semibold text-white">Company</p>
+            <ul className="mt-3 space-y-2 text-sm">
+              <li>About Us</li>
+              <li>Careers</li>
+              <li>Blog</li>
+              <li>Partners</li>
+            </ul>
+          </div>
+
+          <div>
+            <p className="text-sm font-semibold text-white">Services</p>
+            <ul className="mt-3 space-y-2 text-sm">
+              <li>Digital Engineering</li>
+              <li>Performance Marketing</li>
+              <li>Brand & UX Design</li>
+              <li>IT Consulting</li>
+            </ul>
+          </div>
+
+          <div>
+            <p className="text-sm font-semibold text-white">Contact</p>
+            <ul className="mt-3 space-y-2 text-sm">
+              <li className="flex items-center gap-2">
+                <Mail size={14} /> hello@outpro.in
+              </li>
+              <li className="flex items-center gap-2">
+                <Phone size={14} /> +91 98765 43210
+              </li>
+              <li className="flex items-center gap-2">
+                <MapPin size={14} /> Bengaluru, India
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-10 border-t border-slate-800 pt-6 text-center text-xs">
+          © {new Date().getFullYear()} Outpro.India. All rights reserved.
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+// ---------------- App ----------------
+export default function OutproSite() {
+  return (
+    <div className="font-sans">
+      <Navbar />
+      <Hero />
+      <About />
+      <Services />
+      <Portfolio />
+      <Testimonials />
+      <ContactCTA />
+      <Footer />
+    </div>
+  );
+}
